@@ -1,0 +1,42 @@
+
+== シェルスクリプトでの正規表現を使ったバリデーション(規定条件や目的に照らし妥当か、正しく機能・適合しているか確認・検証する)
+
+== exprコマンドを使う方法
+
+[source,code]
+----
+target='aa bbcc'
+
+# 正規表現をクォートする。
+# 変数展開時はワード分割を避けるためにクォートする。
+if expr "${target}" : "^a\+ [b-c]\{4\}$" > /dev/null; then
+    echo "match"
+fi
+
+# 正規表現にマッチしない条件分岐をするには!を使う。
+if ! expr "${target}" : "^a\+ [b-c]\{3\}$" > /dev/null; then
+    echo "mismatch"
+fi
+----
+
+== `[[ ]]` 構文を使う方法
+
+[source,code]
+----
+target='aa bbcc'
+
+# bash: 正規表現をクォートしない。
+# zsh: 正規表現をクォートする。
+# 変数展開時のクォートは不要。
+if [[ ${target} =~ ^a+' '[b-c]{4}$ ]]; then
+    echo "match"
+fi
+
+# 正規表現にマッチしない条件分岐をするには!を使う。
+if [[ ! ${target} =~ ^a+' '[b-c]{4}$ ]]; then
+    echo "mismatch"
+fi
+----
+
+== 参考
+
